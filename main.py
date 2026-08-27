@@ -5,7 +5,6 @@ import sys
 
 pygame.init()
 
-# ==================== CÀI ĐẶT ====================
 SCREEN_WIDTH = 800
 SCREEN_HEIGHT = 600
 FPS = 60
@@ -23,14 +22,12 @@ OXYGEN_SPEED = 5
 SHIELD_RADIUS = 100
 SHIELD_DURATION = 60
 
-# ==================== CÁC CLASS ====================
-
 class Player(pygame.sprite.Sprite):
     def __init__(self):
         super().__init__()
         try:
             self.image = pygame.image.load('astronaut.png').convert_alpha()
-            self.image = pygame.transform.scale(self.image, (150, 150))  # Tăng từ 100→150
+            self.image = pygame.transform.scale(self.image, (150, 150))
         except:
             self.image = pygame.Surface((150, 150))
             self.image.fill(CYAN)
@@ -117,17 +114,17 @@ class Crystal(pygame.sprite.Sprite):
         selected_img = random.choice(imgs)
         try:
             original = pygame.image.load(selected_img).convert_alpha()
-            self.image = pygame.transform.scale(original, (128, 128))  # Tăng mạnh lên 128×128
-            print(f"Crystal loaded successfully: {selected_img} → scaled to 128x128")  # Debug: in ra console nếu load OK
+            self.image = pygame.transform.scale(original, (128, 128))
+            print(f"Crystal loaded successfully: {selected_img} → scaled to 128x128")
         except Exception as e:
-            print(f"Crystal load FAILED: {selected_img} | Error: {e}")  # Debug: báo lỗi nếu không load được
+            print(f"Crystal load FAILED: {selected_img} | Error: {e}")
             self.image = pygame.Surface((128, 128))
             self.image.fill((0, 255, 255))
-            pygame.draw.circle(self.image, (255, 255, 255), (64, 64), 50)  # Vẽ vòng tròn fallback để dễ thấy
+            pygame.draw.circle(self.image, (255, 255, 255), (64, 64), 50)
 
         self.rect = self.image.get_rect()
-        self.rect.x = SCREEN_WIDTH + random.randint(0, 150)  # Tăng khoảng cách spawn để crystal lớn không bị cắt ngay
-        self.rect.y = random.randint(100, SCREEN_HEIGHT - 100)  # Tránh sát biên trên/dưới
+        self.rect.x = SCREEN_WIDTH + random.randint(0, 150)
+        self.rect.y = random.randint(100, SCREEN_HEIGHT - 100)
         self.speed = -4
 
     def update(self):
@@ -141,7 +138,7 @@ class Oxygen(pygame.sprite.Sprite):
         super().__init__()
         try:
             self.image = pygame.image.load('oxygen.png').convert_alpha()
-            self.image = pygame.transform.scale(self.image, (80, 80))  # Tăng từ 40→80
+            self.image = pygame.transform.scale(self.image, (80, 80))
         except:
             self.image = pygame.Surface((80, 80))
             self.image.fill(CYAN)
@@ -161,7 +158,7 @@ class SpaceGoo(pygame.sprite.Sprite):
         super().__init__()
         try:
             self.image = pygame.image.load('space_goo.png').convert_alpha()
-            self.image = pygame.transform.scale(self.image, (96, 96))  # Tăng từ 48→96
+            self.image = pygame.transform.scale(self.image, (96, 96))
         except:
             self.image = pygame.Surface((96, 96))
             self.image.fill((255, 255, 0))
